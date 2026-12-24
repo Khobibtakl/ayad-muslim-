@@ -52,6 +52,8 @@ export type ModuleId =
   | 'notifications'
   | 'settings'
   | 'about'
+  | 'asma'
+  | 'guide'
   | 'admin';
 
 export interface LocalizedText {
@@ -221,7 +223,8 @@ export type AdhkarCategoryId =
   | 'anxiety'
   | 'sickness'
   | 'quranic_duas'
-  | 'prophetic_duas';
+  | 'prophetic_duas'
+  | 'daily';
 
 export interface DhikrItem {
   id: string;

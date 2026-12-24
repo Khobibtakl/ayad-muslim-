@@ -19,6 +19,7 @@ import { EMBEDDED_SURAHS, getSurahTitle, RECITERS, SURAH_META } from '../data/su
 import { getDB, todayKey } from '../db/database';
 import { getText } from '../i18n/translations';
 import type { CachedSurah, QuranAyah } from '../types';
+import { loadBundledSurah } from '../utils/bundledQuran';
 import { matchesNormalized } from '../utils/searchNormalize';
 import { downloadShareableCard } from '../utils/shareCard';
 import { Icon3D } from './Icons3D';
@@ -74,7 +75,7 @@ export const QuranView: React.FC = () => {
   const loadOfflineInventory = async () => {
     const db = await getDB();
     const keys = await db.getAllKeys('quran_surahs');
-    setDownloadedNumbers(new Set(keys));
+    setDownloadedNumbers(new Set([...keys, ...SURAH_META.map((m) => m.number)]));
   };
 
   useEffect(() => {
@@ -101,6 +102,13 @@ export const QuranView: React.FC = () => {
 
     setLoadingSurah(true);
     try {
+      const bundled = await loadBundledSurah(surahNum);
+      if (bundled && !forceNetwork) {
+        await db.put('quran_surahs', bundled);
+        setCachedSurah(bundled);
+        await loadOfflineInventory();
+        return;
+      }
       const res = await fetch(`/api/quran/surah/${surahNum}`);
       if (!res.ok) throw new Error('Network unavailable');
       const data = (await res.json()) as { ayahs: QuranAyah[] };
@@ -120,6 +128,11 @@ export const QuranView: React.FC = () => {
         await db.put('quran_surahs', EMBEDDED_SURAHS[surahNum]);
         setCachedSurah(EMBEDDED_SURAHS[surahNum]);
         await loadOfflineInventory();
+      } else if (await loadBundledSurah(surahNum).then(async (b) => {
+        if (b) { await db.put('quran_surahs', b); setCachedSurah(b); await loadOfflineInventory(); }
+        return b;
+      })) {
+        // bundled offline surah loaded
       } else {
         setCachedSurah(null);
         setFetchError(t.offlineBanner);
@@ -144,6 +157,11 @@ export const QuranView: React.FC = () => {
         if (!existing) {
           if (EMBEDDED_SURAHS[id]) {
             await db.put('quran_surahs', EMBEDDED_SURAHS[id]);
+          } else if (await loadBundledSurah(id).then(async (b) => {
+            if (b) await db.put('quran_surahs', b);
+            return b;
+          })) {
+            // bundled offline surah stored
           } else {
             const res = await fetch(`/api/quran/surah/${id}`);
             if (res.ok) {

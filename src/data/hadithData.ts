@@ -1137,5 +1137,448 @@ export const INITIAL_HADITHS: HadithItem[] = [
     sourceRef: 'صحيح البخاري (6502)',
     verified: true,
   },
+  {
+    "id": "h-bukhari-8",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Pillars of Islam",
+      "ar": "Pillars of Islam",
+      "fa": "Pillars of Islam",
+      "en": "Pillars of Islam"
+    },
+    "hadithNumber": "8",
+    "narrator": {
+      "ps": "عبدالله بن عمر رضي الله عنهما",
+      "ar": "عبدالله بن عمر رضي الله عنهما",
+      "fa": "عبدالله بن عمر رضي الله عنهما",
+      "en": "Abdullah ibn Umar (RA)"
+    },
+    "topic": "Pillars of Islam",
+    "arabic": "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ",
+    "ps": "اسلام پر پنځو بنسټونو ولاړ دی: ګواهي چې له الله پرته بل معبود نشته او محمد ﷺ د الله رسول دی، لمونځ قائمول، زکات ورکول، حج او د رمضان روژه.",
+    "fa": "اسلام بر پنج پایه بنا شده است: گواهی به یگانگی خدا و رسالت محمد ﷺ، برپا داشتن نماز، پرداخت زکات، حج و روزه رمضان.",
+    "en": "Islam is built upon five: testifying that none is worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing prayer, giving zakat, Hajj, and fasting Ramadan.",
+    "commentary": {
+      "ps": "د اسلام پنځه بنسټیز ارکان په یوه حدیث کې راټول شوي دي.",
+      "ar": "The five pillars of Islam gathered in one hadith.",
+      "fa": "د اسلام پنځه بنسټیز ارکان په یوه حدیث کې راټول شوي دي.",
+      "en": "The five pillars of Islam gathered in one hadith."
+    },
+    "grade": "صحيح (متفق عليه)",
+    "sourceRef": "صحيح البخاري (8) وصحيح مسلم (16)",
+    "verified": true
+  },
+  {
+    "id": "h-muslim-223",
+    "collectionId": "muslim",
+    "bookName": {
+      "ps": "صحیح مسلم",
+      "ar": "صحيح مسلم",
+      "fa": "صحیح مسلم",
+      "en": "Sahih Muslim"
+    },
+    "chapterName": {
+      "ps": "Purity & Prayer",
+      "ar": "Purity & Prayer",
+      "fa": "Purity & Prayer",
+      "en": "Purity & Prayer"
+    },
+    "hadithNumber": "223",
+    "narrator": {
+      "ps": "ابو مالک اشعري رضي الله عنه",
+      "ar": "ابو مالک اشعري رضي الله عنه",
+      "fa": "ابو مالک اشعري رضي الله عنه",
+      "en": "Abu Malik al-Ashari (RA)"
+    },
+    "topic": "Purity & Prayer",
+    "arabic": "الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ، وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلَآنِ مَا بَيْنَ السَّمَاوَاتِ وَالْأَرْضِ، وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ، وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ",
+    "ps": "پاکي د ایمان نیمایي ده، او «الحمد لله» ترازو ډکوي، او «سبحان الله» او «الحمد لله» د اسمانونو او ځمکې ترمنځ ځای ډکوي، لمونځ رڼا ده، صدقه دلیل دی، صبر روښنايي ده او قرآن یا ستا په ګټه حجت دی یا ستا پر ضد.",
+    "fa": "پاکی نیمی از ایمان است، «الحمد لله» میزان را پر می‌کند، «سبحان الله» و «الحمد لله» میان آسمان‌ها و زمین را پر می‌کنند، نماز نور است، صدقه برهان است، صبر روشنایی است و قرآن حجتی به سود تو یا علیه توست.",
+    "en": "Purity is half of faith, and Alhamdulillah fills the scale, and Subhanallah and Alhamdulillah fill what is between the heavens and the earth. Prayer is light, charity is proof, patience is illumination, and the Qur'an is an argument for you or against you.",
+    "commentary": {
+      "ps": "د پاکۍ، ذکر، لمانځه، صدقې او صبر فضیلتونه په یوه جامع حدیث کې.",
+      "ar": "Virtues of purity, remembrance, prayer, charity and patience in one comprehensive hadith.",
+      "fa": "د پاکۍ، ذکر، لمانځه، صدقې او صبر فضیلتونه په یوه جامع حدیث کې.",
+      "en": "Virtues of purity, remembrance, prayer, charity and patience in one comprehensive hadith."
+    },
+    "grade": "صحيح",
+    "sourceRef": "صحيح مسلم (223)",
+    "verified": true
+  },
+  {
+    "id": "h-bukhari-6018",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Good Character",
+      "ar": "Good Character",
+      "fa": "Good Character",
+      "en": "Good Character"
+    },
+    "hadithNumber": "6018",
+    "narrator": {
+      "ps": "ابو هریره رضي الله عنه",
+      "ar": "ابو هریره رضي الله عنه",
+      "fa": "ابو هریره رضي الله عنه",
+      "en": "Abu Hurairah (RA)"
+    },
+    "topic": "Good Character",
+    "arabic": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ",
+    "ps": "څوک چې پر الله او د آخرت پر ورځ ایمان لري، یا دې ښه خبره وکړي یا دې چوپ پاتې شي؛ او څوک چې پر الله او آخرت ایمان لري، ګاونډي دې عزت وکړي؛ او څوک چې پر الله او آخرت ایمان لري، مېلمه دې عزت وکړي.",
+    "fa": "هر کس به خدا و روز آخرت ایمان دارد، سخن نیک بگوید یا خاموش بماند؛ همسایه را گرامی بدارد و مهمان را اکرام کند.",
+    "en": "Whoever believes in Allah and the Last Day, let him speak good or remain silent; whoever believes in Allah and the Last Day, let him honour his neighbour; and whoever believes in Allah and the Last Day, let him honour his guest.",
+    "commentary": {
+      "ps": "د ژبې ساتنه، د ګاونډي حق او د مېلمه عزت د ایمان نښې دي.",
+      "ar": "Guarding the tongue, neighbours' rights and honouring guests are signs of faith.",
+      "fa": "د ژبې ساتنه، د ګاونډي حق او د مېلمه عزت د ایمان نښې دي.",
+      "en": "Guarding the tongue, neighbours' rights and honouring guests are signs of faith."
+    },
+    "grade": "صحيح (متفق عليه)",
+    "sourceRef": "صحيح البخاري (6018) وصحيح مسلم (47)",
+    "verified": true
+  },
+  {
+    "id": "h-bukhari-6416",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Zuhd & Akhirah",
+      "ar": "Zuhd & Akhirah",
+      "fa": "Zuhd & Akhirah",
+      "en": "Zuhd & Akhirah"
+    },
+    "hadithNumber": "6416",
+    "narrator": {
+      "ps": "عبدالله بن عمر رضي الله عنهما",
+      "ar": "عبدالله بن عمر رضي الله عنهما",
+      "fa": "عبدالله بن عمر رضي الله عنهما",
+      "en": "Abdullah ibn Umar (RA)"
+    },
+    "topic": "Zuhd & Akhirah",
+    "arabic": "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+    "ps": "په دنیا کې داسې اوسه لکه پردېس یې یا لاروی مسافر.",
+    "fa": "در دنیا چنان باش که گویی غریبی یا رهگذری.",
+    "en": "Be in this world as though you were a stranger or a traveller.",
+    "commentary": {
+      "ps": "د دنیا لنډوالی او آخرت ته چمتووالی.",
+      "ar": "The brevity of this world and preparing for the Hereafter.",
+      "fa": "د دنیا لنډوالی او آخرت ته چمتووالی.",
+      "en": "The brevity of this world and preparing for the Hereafter."
+    },
+    "grade": "صحيح",
+    "sourceRef": "صحيح البخاري (6416)",
+    "verified": true
+  },
+  {
+    "id": "h-bukhari-2442",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Brotherhood",
+      "ar": "Brotherhood",
+      "fa": "Brotherhood",
+      "en": "Brotherhood"
+    },
+    "hadithNumber": "2442",
+    "narrator": {
+      "ps": "عبدالله بن عمر رضي الله عنهما",
+      "ar": "عبدالله بن عمر رضي الله عنهما",
+      "fa": "عبدالله بن عمر رضي الله عنهما",
+      "en": "Abdullah ibn Umar (RA)"
+    },
+    "topic": "Brotherhood",
+    "arabic": "الْمُسْلِمُ أَخُو الْمُسْلِمِ، لَا يَظْلِمُهُ وَلَا يُسْلِمُهُ، مَنْ كَانَ فِي حَاجَةِ أَخِيهِ كَانَ اللَّهُ فِي حَاجَتِهِ، وَمَنْ فَرَّجَ عَنْ مُسْلِمٍ كُرْبَةً فَرَّجَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرُبَاتِ يَوْمِ الْقِيَامَةِ",
+    "ps": "مسلمان د مسلمان ورور دی؛ نه پرې ظلم کوي او نه یې دښمن ته سپاري. څوک چې د خپل ورور په اړتیا کې وي، الله د هغه په اړتیا کې وي؛ او څوک چې له مسلمان څخه یو غم لرې کړي، الله به ترې د قیامت له غمونو څخه یو غم لرې کړي.",
+    "fa": "مسلمان برادر مسلمان است؛ بر او ستم نمی‌کند و او را وا نمی‌گذارد. هر کس در نیاز برادرش باشد، خدا در نیاز اوست؛ و هر کس اندوهی از مسلمانی بردارد، خدا اندوهی از اندوه‌های قیامت را از او برمی‌دارد.",
+    "en": "The Muslim is the brother of the Muslim: he does not oppress him nor hand him over. Whoever is engaged in fulfilling his brother's need, Allah will fulfil his need; and whoever relieves a Muslim of a distress, Allah will relieve him of a distress on the Day of Resurrection.",
+    "commentary": {
+      "ps": "د مسلمانانو ورورګلوي او یو بل سره مرسته.",
+      "ar": "Brotherhood among Muslims and helping one another.",
+      "fa": "د مسلمانانو ورورګلوي او یو بل سره مرسته.",
+      "en": "Brotherhood among Muslims and helping one another."
+    },
+    "grade": "صحيح (متفق عليه)",
+    "sourceRef": "صحيح البخاري (2442) وصحيح مسلم (2580)",
+    "verified": true
+  },
+  {
+    "id": "h-muslim-55",
+    "collectionId": "muslim",
+    "bookName": {
+      "ps": "صحیح مسلم",
+      "ar": "صحيح مسلم",
+      "fa": "صحیح مسلم",
+      "en": "Sahih Muslim"
+    },
+    "chapterName": {
+      "ps": "Sincerity",
+      "ar": "Sincerity",
+      "fa": "Sincerity",
+      "en": "Sincerity"
+    },
+    "hadithNumber": "55",
+    "narrator": {
+      "ps": "تمیم داري رضي الله عنه",
+      "ar": "تمیم داري رضي الله عنه",
+      "fa": "تمیم داري رضي الله عنه",
+      "en": "Tamim ad-Dari (RA)"
+    },
+    "topic": "Sincerity",
+    "arabic": "الدِّينُ النَّصِيحَةُ. قُلْنَا: لِمَنْ؟ قَالَ: لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ",
+    "ps": "دین نصیحت (خیرخواهي) دی. موږ وویل: د چا لپاره؟ وې فرمایل: د الله لپاره، د هغه د کتاب لپاره، د هغه د رسول لپاره، د مسلمانانو د مشرانو لپاره او د عامو مسلمانانو لپاره.",
+    "fa": "دین خیرخواهی است. گفتیم: برای چه کسی؟ فرمود: برای خدا، کتابش، رسولش، پیشوایان مسلمانان و عموم آنان.",
+    "en": "Religion is sincere advice. We said: To whom? He said: To Allah, His Book, His Messenger, the leaders of the Muslims and their common folk.",
+    "commentary": {
+      "ps": "نصیحت او خیرخواهي د دین روح دی.",
+      "ar": "Sincere advice is the essence of religion.",
+      "fa": "نصیحت او خیرخواهي د دین روح دی.",
+      "en": "Sincere advice is the essence of religion."
+    },
+    "grade": "صحيح",
+    "sourceRef": "صحيح مسلم (55)",
+    "verified": true
+  },
+  {
+    "id": "h-bukhari-69",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Mercy & Ease",
+      "ar": "Mercy & Ease",
+      "fa": "Mercy & Ease",
+      "en": "Mercy & Ease"
+    },
+    "hadithNumber": "69",
+    "narrator": {
+      "ps": "انس بن مالک رضي الله عنه",
+      "ar": "انس بن مالک رضي الله عنه",
+      "fa": "انس بن مالک رضي الله عنه",
+      "en": "Anas ibn Malik (RA)"
+    },
+    "topic": "Mercy & Ease",
+    "arabic": "يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا",
+    "ps": "اساني وکړئ او سختي مه کوئ، زېری ورکړئ او خلک مه کرکجن کوئ.",
+    "fa": "آسان بگیرید و سخت نگیرید، بشارت دهید و مردم را متنفر نکنید.",
+    "en": "Make things easy and do not make them difficult; give glad tidings and do not repel people.",
+    "commentary": {
+      "ps": "په دیني بلنه او تعلیم کې نرمي او اساني.",
+      "ar": "Gentleness and ease in teaching and calling to Islam.",
+      "fa": "په دیني بلنه او تعلیم کې نرمي او اساني.",
+      "en": "Gentleness and ease in teaching and calling to Islam."
+    },
+    "grade": "صحيح (متفق عليه)",
+    "sourceRef": "صحيح البخاري (69) وصحيح مسلم (1734)",
+    "verified": true
+  },
+  {
+    "id": "h-muslim-817",
+    "collectionId": "muslim",
+    "bookName": {
+      "ps": "صحیح مسلم",
+      "ar": "صحيح مسلم",
+      "fa": "صحیح مسلم",
+      "en": "Sahih Muslim"
+    },
+    "chapterName": {
+      "ps": "Quran",
+      "ar": "Quran",
+      "fa": "Quran",
+      "en": "Quran"
+    },
+    "hadithNumber": "817",
+    "narrator": {
+      "ps": "ابو امامه رضي الله عنه",
+      "ar": "ابو امامه رضي الله عنه",
+      "fa": "ابو امامه رضي الله عنه",
+      "en": "Abu Umamah (RA)"
+    },
+    "topic": "Quran",
+    "arabic": "اقْرَؤُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ",
+    "ps": "قرآن ولولئ، ځکه هغه به د قیامت په ورځ د خپلو ملګرو لپاره شفاعت کوونکی راشي.",
+    "fa": "قرآن بخوانید که روز قیامت شفیع یارانش خواهد آمد.",
+    "en": "Read the Qur'an, for it will come on the Day of Resurrection as an intercessor for its companions.",
+    "commentary": {
+      "ps": "د قرآن تلاوت او د هغه شفاعت.",
+      "ar": "Reciting the Qur'an and its intercession.",
+      "fa": "د قرآن تلاوت او د هغه شفاعت.",
+      "en": "Reciting the Qur'an and its intercession."
+    },
+    "grade": "صحيح",
+    "sourceRef": "صحيح مسلم (804/817)",
+    "verified": true
+  },
+  {
+    "id": "h-bukhari-6116",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Good Character",
+      "ar": "Good Character",
+      "fa": "Good Character",
+      "en": "Good Character"
+    },
+    "hadithNumber": "6116",
+    "narrator": {
+      "ps": "ابو هریره رضي الله عنه",
+      "ar": "ابو هریره رضي الله عنه",
+      "fa": "ابو هریره رضي الله عنه",
+      "en": "Abu Hurairah (RA)"
+    },
+    "topic": "Good Character",
+    "arabic": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+    "ps": "ځواکمن هغه نه دی چې خلک په غېږ نیولو کې وغورځوي؛ ځواکمن هغه دی چې د غوسې پر مهال پر خپل ځان واک ولري.",
+    "fa": "نیرومند کسی نیست که مردم را بر زمین زند؛ نیرومند کسی است که هنگام خشم بر خود مسلط باشد.",
+    "en": "The strong is not the one who overcomes people by wrestling; the strong is the one who controls himself when angry.",
+    "commentary": {
+      "ps": "د غوسې کنټرول رښتینی ځواک دی.",
+      "ar": "Controlling anger is true strength.",
+      "fa": "د غوسې کنټرول رښتینی ځواک دی.",
+      "en": "Controlling anger is true strength."
+    },
+    "grade": "صحيح (متفق عليه)",
+    "sourceRef": "صحيح البخاري (6114/6116) وصحيح مسلم (2609)",
+    "verified": true
+  },
+  {
+    "id": "h-bukhari-6446",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Contentment",
+      "ar": "Contentment",
+      "fa": "Contentment",
+      "en": "Contentment"
+    },
+    "hadithNumber": "6446",
+    "narrator": {
+      "ps": "ابو هریره رضي الله عنه",
+      "ar": "ابو هریره رضي الله عنه",
+      "fa": "ابو هریره رضي الله عنه",
+      "en": "Abu Hurairah (RA)"
+    },
+    "topic": "Contentment",
+    "arabic": "لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ، وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ",
+    "ps": "شتمني د مال په زیاتوالي کې نه ده؛ بلکې رښتینې شتمني د نفس بې نیازه کېدل دي.",
+    "fa": "بی‌نیازی در فراوانی مال نیست؛ بی‌نیازی حقیقی، بی‌نیازی نفس است.",
+    "en": "Richness is not having many possessions; rather, true richness is richness of the soul.",
+    "commentary": {
+      "ps": "قناعت او د نفس بې نیازه کېدل.",
+      "ar": "Contentment and richness of the soul.",
+      "fa": "قناعت او د نفس بې نیازه کېدل.",
+      "en": "Contentment and richness of the soul."
+    },
+    "grade": "صحيح (متفق عليه)",
+    "sourceRef": "صحيح البخاري (6446) وصحيح مسلم (1051)",
+    "verified": true
+  },
+  {
+    "id": "h-bukhari-10",
+    "collectionId": "bukhari",
+    "bookName": {
+      "ps": "صحیح البخاري",
+      "ar": "صحيح البخاري",
+      "fa": "صحیح بخاری",
+      "en": "Sahih al-Bukhari"
+    },
+    "chapterName": {
+      "ps": "Brotherhood",
+      "ar": "Brotherhood",
+      "fa": "Brotherhood",
+      "en": "Brotherhood"
+    },
+    "hadithNumber": "10",
+    "narrator": {
+      "ps": "عبدالله بن عمرو رضي الله عنهما",
+      "ar": "عبدالله بن عمرو رضي الله عنهما",
+      "fa": "عبدالله بن عمرو رضي الله عنهما",
+      "en": "Abdullah ibn Amr (RA)"
+    },
+    "topic": "Brotherhood",
+    "arabic": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ، وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ",
+    "ps": "مسلمان هغه دی چې مسلمانان یې له ژبې او لاس څخه خوندي وي، او مهاجر هغه دی چې هغه څه پرېږدي چې الله ترې منع کړي دي.",
+    "fa": "مسلمان کسی است که مسلمانان از زبان و دست او در امان باشند، و مهاجر کسی است که آنچه را خدا نهی کرده ترک کند.",
+    "en": "The Muslim is the one from whose tongue and hand the Muslims are safe, and the emigrant is the one who abandons what Allah has forbidden.",
+    "commentary": {
+      "ps": "د مسلمان تعریف: نورو ته زیان نه رسول او ګناه پرېښودل.",
+      "ar": "The definition of a Muslim: harming none and abandoning sin.",
+      "fa": "د مسلمان تعریف: نورو ته زیان نه رسول او ګناه پرېښودل.",
+      "en": "The definition of a Muslim: harming none and abandoning sin."
+    },
+    "grade": "صحيح (متفق عليه)",
+    "sourceRef": "صحيح البخاري (10) وصحيح مسلم (40)",
+    "verified": true
+  },
+  {
+    "id": "h-tirmidhi-2518",
+    "collectionId": "tirmidhi",
+    "bookName": {
+      "ps": "جامع الترمذي",
+      "ar": "جامع الترمذي",
+      "fa": "جامع ترمذی",
+      "en": "Jami' at-Tirmidhi"
+    },
+    "chapterName": {
+      "ps": "Sincerity",
+      "ar": "Sincerity",
+      "fa": "Sincerity",
+      "en": "Sincerity"
+    },
+    "hadithNumber": "2518",
+    "narrator": {
+      "ps": "حسن بن علي رضي الله عنهما",
+      "ar": "حسن بن علي رضي الله عنهما",
+      "fa": "حسن بن علي رضي الله عنهما",
+      "en": "Al-Hasan ibn Ali (RA)"
+    },
+    "topic": "Sincerity",
+    "arabic": "دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ، فَإِنَّ الصِّدْقَ طُمَأْنِينَةٌ وَإِنَّ الْكَذِبَ رِيبَةٌ",
+    "ps": "هغه څه پرېږده چې شک درته پیدا کوي او هغه څه ونیسه چې شک نه درته پیدا کوي؛ ځکه رښتیا سکون دی او دروغ شک دی.",
+    "fa": "آنچه تو را به شک می‌اندازد رها کن و آنچه شک نداری بگیر؛ زیرا راستی آرامش و دروغ مایه شک است.",
+    "en": "Leave what makes you doubt for what does not make you doubt, for truth is tranquillity and falsehood is doubt.",
+    "commentary": {
+      "ps": "په شکمنو کارونو کې احتیاط او تقوا.",
+      "ar": "Caution and piety in doubtful matters.",
+      "fa": "په شکمنو کارونو کې احتیاط او تقوا.",
+      "en": "Caution and piety in doubtful matters."
+    },
+    "grade": "حسن صحيح",
+    "sourceRef": "جامع الترمذي (2518) وسنن النسائي (5711)",
+    "verified": true
+  },
 ];
-

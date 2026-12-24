@@ -5,11 +5,13 @@ import emblemImg from './assets/images/eyad_app_emblem_1794571275194.jpg';
 import { AboutView } from './components/AboutView';
 import { AdhkarView } from './components/AdhkarView';
 import { AdminView } from './components/AdminView';
+import { AsmaView } from './components/AsmaView';
 import { AssistantView } from './components/AssistantView';
 import { CalendarView } from './components/CalendarView';
 import { DashboardView } from './components/DashboardView';
 import { DictionaryView } from './components/DictionaryView';
 import { GlobalSearchView } from './components/GlobalSearchView';
+import { GuideView } from './components/GuideView';
 import { HadithView } from './components/HadithView';
 import { Icon3D } from './components/Icons3D';
 import { LibraryView } from './components/LibraryView';
@@ -44,6 +46,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'adhkar', group: 'worship' },
   { id: 'tasbeeh', group: 'worship' },
   { id: 'duas', group: 'worship' },
+  { id: 'asma', group: 'worship' },
 
   { id: 'quran', group: 'quran' },
   { id: 'dictionary', group: 'quran' },
@@ -55,6 +58,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'mosques', group: 'tools' },
   { id: 'zakat', group: 'tools' },
   { id: 'calendar', group: 'tools' },
+  { id: 'guide', group: 'tools' },
 
   { id: 'tasks', group: 'system' },
   { id: 'routines', group: 'system' },
@@ -213,6 +217,10 @@ const AppShell: React.FC = () => {
         return <SettingsView />;
       case 'about':
         return <AboutView onReplaySplash={() => setShowSplash(true)} />;
+      case 'asma':
+        return <AsmaView />;
+      case 'guide':
+        return <GuideView />;
       case 'admin':
         return <AdminView />;
       default:
@@ -330,7 +338,7 @@ const AppShell: React.FC = () => {
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar (3-zone glass header) */}
-        <header className="sticky top-0 z-30 h-15 border-b glass-bar px-4 sm:px-6 flex items-center justify-between gap-3">
+        <header className="modern-header sticky top-0 z-30 h-15 border-b glass-bar px-4 sm:px-6 flex items-center justify-between gap-3">
           {/* Zone 1: Menu toggle (mobile) & Current Module Title */}
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -458,7 +466,7 @@ const AppShell: React.FC = () => {
       {/* Mobile Bottom Tab Bar (Compact Frosted Dock) */}
       <nav
         aria-label={t.nav.moreModules}
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 border-t glass-bar grid grid-cols-4"
+        className="floating-dock lg:hidden fixed bottom-3 inset-x-3 z-30 h-[4.4rem] glass-bar grid grid-cols-4"
       >
         {(['dashboard', 'quran', 'prayer'] as ModuleId[]).map((tabId) => {
           const active = activeModule === tabId;
@@ -467,7 +475,7 @@ const AppShell: React.FC = () => {
               key={tabId}
               type="button"
               onClick={() => navigateTo(tabId)}
-              className="relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium min-h-[44px] transition-colors"
+              className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium min-h-[44px] transition-colors ${active ? 'dock-active' : ''}`}
               style={{
                 color: active ? 'var(--accent-primary)' : 'var(--text-secondary)',
                 fontWeight: active ? 700 : 500,
@@ -475,7 +483,7 @@ const AppShell: React.FC = () => {
             >
               {active && (
                 <span
-                  className="absolute top-0 w-8 h-0.5 rounded-b-full"
+                  className="absolute bottom-1 w-5 h-1 rounded-full"
                   style={{ backgroundColor: 'var(--accent-primary)' }}
                 />
               )}

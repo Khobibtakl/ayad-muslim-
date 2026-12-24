@@ -391,6 +391,27 @@ export const Icon3D: React.FC<Icon3DProps> = ({ kind, size = 28, className = '' 
         );
 
       case 'moreModules':
+      case 'asma':
+        return (
+          <g filter={`url(#${fShadow})`}>
+            <path d="M32 6c10 8 18 12 18 26v22H14V32c0-14 8-18 18-26z" fill={`url(#${gEmerald})`} />
+            <path d="M32 12c7.5 6 13 9.5 13 20v16H19V32c0-10.5 5.5-14 13-20z" fill={`url(#${gCream})`} />
+            <path d="M36 22a9 9 0 1 0 6.5 14.5A7.5 7.5 0 1 1 36 22z" fill={`url(#${gGold})`} />
+            <circle cx="32" cy="8" r="3" fill={`url(#${gGold})`} />
+          </g>
+        );
+
+      case 'guide':
+        return (
+          <g filter={`url(#${fShadow})`}>
+            <circle cx="32" cy="32" r="23" fill={`url(#${gEmeraldDark})`} />
+            <circle cx="32" cy="32" r="19" fill={`url(#${gCream})`} />
+            <path d="M42 22l-6 14-14 6 6-14z" fill={`url(#${gGold})`} />
+            <path d="M42 22l-6 14-4-4z" fill={`url(#${gEmerald})`} />
+            <circle cx="32" cy="32" r="3" fill={`url(#${gGoldDark})`} />
+          </g>
+        );
+
       default:
         return (
           <g filter={`url(#${fShadow})`}>

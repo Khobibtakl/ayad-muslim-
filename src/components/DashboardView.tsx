@@ -285,7 +285,8 @@ export const DashboardView: React.FC = () => {
     'tasbeeh',
     'qibla',
     'mosques',
-    'calendar',
+    'asma',
+    'guide',
     'assistant',
   ];
 
@@ -323,7 +324,7 @@ export const DashboardView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* 1. Architectural Hero: Welcome + Prayer Command Strip + Carousel */}
-      <section className="surface-elevated rounded-3xl overflow-hidden">
+      <section className="modern-hero surface-elevated overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-3">
@@ -372,7 +373,7 @@ export const DashboardView: React.FC = () => {
                   })}
                 </div>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              <h2 className="modern-gradient-text text-3xl sm:text-4xl font-bold tracking-tight">
                 {t.greetingPrefix} {displayName}
               </h2>
               <p className="text-sm flex flex-wrap items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
@@ -385,7 +386,7 @@ export const DashboardView: React.FC = () => {
             </div>
 
             {/* Prayer Command Strip */}
-            <div className="surface-alt rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="modern-prayer-strip surface-alt p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5">
                   <Icon3D kind="prayer" size={38} />
@@ -554,7 +555,7 @@ export const DashboardView: React.FC = () => {
       {/* 3. Quick Access Bento Tiles with Sculpted 3D Icons */}
       <section className="space-y-3">
         <h3 className="text-base font-bold tracking-tight">{t.dashboard.quickAccess}</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-3">
           {quickModules.map((modId) => (
             <button
               key={modId}
