@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, BellRing, Globe, Menu, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BellRing, Globe, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import emblemImg from './assets/images/eyad_app_emblem_1794571275194.jpg';
 import { AboutView } from './components/AboutView';
@@ -15,6 +15,7 @@ import { GuideView } from './components/GuideView';
 import { HadithView } from './components/HadithView';
 import { Icon3D } from './components/Icons3D';
 import { LibraryView } from './components/LibraryView';
+import { categoryOf, MODULE_CATEGORIES, MoreView, TAB_LABELS } from './components/ModuleDirectory';
 import { MosquesView } from './components/MosquesView';
 import { NotificationsView } from './components/NotificationsView';
 import { OnboardingView } from './components/OnboardingView';
@@ -35,41 +36,9 @@ import { AppProvider, useApp } from './context/AppContext';
 import { getWallpaperById } from './data/wallpapers';
 import type { LanguageCode, ModuleId } from './types';
 
-interface NavItem {
-  id: ModuleId;
-  group: 'worship' | 'quran' | 'tools' | 'system';
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { id: 'dashboard', group: 'worship' },
-  { id: 'prayer', group: 'worship' },
-  { id: 'adhkar', group: 'worship' },
-  { id: 'tasbeeh', group: 'worship' },
-  { id: 'duas', group: 'worship' },
-  { id: 'asma', group: 'worship' },
-
-  { id: 'quran', group: 'quran' },
-  { id: 'dictionary', group: 'quran' },
-  { id: 'hadith', group: 'quran' },
-
-  { id: 'library', group: 'tools' },
-  { id: 'quotes', group: 'tools' },
-  { id: 'qibla', group: 'tools' },
-  { id: 'mosques', group: 'tools' },
-  { id: 'zakat', group: 'tools' },
-  { id: 'calendar', group: 'tools' },
-  { id: 'guide', group: 'tools' },
-
-  { id: 'tasks', group: 'system' },
-  { id: 'routines', group: 'system' },
-  { id: 'statistics', group: 'system' },
-  { id: 'assistant', group: 'system' },
-  { id: 'search', group: 'system' },
-  { id: 'notifications', group: 'system' },
-  { id: 'settings', group: 'system' },
-  { id: 'about', group: 'system' },
-  { id: 'admin', group: 'system' },
-];
+/** The five clear bottom tabs. Everything else lives in the categorized
+ *  "More" directory (see ModuleDirectory) — nothing is removed. */
+const TAB_MODULES: ModuleId[] = ['dashboard', 'quran', 'prayer', 'adhkar', 'more'];
 
 const LANGUAGE_CODES: LanguageCode[] = ['ps', 'ar', 'fa', 'en'];
 
@@ -82,11 +51,11 @@ const AppShell: React.FC = () => {
     setActiveModule,
     updateSettings,
     notifications,
+    isRTL,
     toastNotification,
     dismissToast,
     markNotificationRead,
   } = useApp();
-  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
 
   const unreadCount = useMemo(
@@ -167,9 +136,18 @@ const AppShell: React.FC = () => {
 
   const navigateTo = (mod: ModuleId) => {
     setActiveModule(mod);
-    setMobileDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  // Predictable "where am I / how do I get back": tab screens go back Home,
+  // every other section goes back to the categorized More directory.
+  const backTarget: ModuleId | null =
+    activeModule === 'dashboard'
+      ? null
+      : TAB_MODULES.includes(activeModule)
+        ? 'dashboard'
+        : 'more';
+  const activeCategory = categoryOf(activeModule);
 
   const renderModule = () => {
     switch (activeModule) {
@@ -221,19 +199,14 @@ const AppShell: React.FC = () => {
         return <AsmaView />;
       case 'guide':
         return <GuideView />;
+      case 'more':
+        return <MoreView />;
       case 'admin':
         return <AdminView />;
       default:
         return <DashboardView />;
     }
   };
-
-  const groups: Array<{ key: NavItem['group']; label: string; items: NavItem[] }> = [
-    { key: 'worship', label: t.navGroups.worship, items: NAV_ITEMS.filter((i) => i.group === 'worship') },
-    { key: 'quran', label: t.navGroups.quranHadith, items: NAV_ITEMS.filter((i) => i.group === 'quran') },
-    { key: 'tools', label: t.navGroups.knowledgeTools, items: NAV_ITEMS.filter((i) => i.group === 'tools') },
-    { key: 'system', label: t.navGroups.system, items: NAV_ITEMS.filter((i) => i.group === 'system') },
-  ];
 
   return (
     <div className="min-h-screen relative flex">
@@ -264,29 +237,37 @@ const AppShell: React.FC = () => {
           </div>
         </div>
 
-        {/* Navigation Groups with Sculpted 3D Icons */}
+        {/* Same clear arrangement as mobile: Home, then 5 categories */}
         <nav className="flex-1 overflow-y-auto px-3 py-3.5 space-y-3.5" aria-label={t.nav.moreModules}>
-          {groups.map((grp, idx) => (
-            <div
-              key={grp.key}
-              className={idx > 0 ? 'pt-3 border-t space-y-1' : 'space-y-1'}
-              style={{ borderColor: 'var(--border-subtle)' }}
-            >
-              <div
-                className="px-3 pb-1 text-[11px] font-semibold tracking-tight truncate"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                {grp.label}
+          <button
+            type="button"
+            onClick={() => navigateTo('dashboard')}
+            aria-current={activeModule === 'dashboard' ? 'page' : undefined}
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition-all"
+            style={{
+              backgroundColor: activeModule === 'dashboard' ? 'var(--accent-soft)' : 'transparent',
+              color: activeModule === 'dashboard' ? 'var(--accent-primary)' : 'var(--text-primary)',
+              fontWeight: activeModule === 'dashboard' ? 700 : 600,
+            }}
+          >
+            <Icon3D kind="dashboard" size={22} />
+            <span className="truncate">{TAB_LABELS.dashboard[settings.language]}</span>
+          </button>
+          {MODULE_CATEGORIES.map((cat) => (
+            <div key={cat.id} className="pt-3 border-t space-y-1" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="px-3 pb-1 text-xs font-bold tracking-tight truncate" style={{ color: 'var(--accent-primary)' }}>
+                {cat.label[settings.language]}
               </div>
-              {grp.items.map((item) => {
-                const active = activeModule === item.id;
+              {cat.items.map((id) => {
+                const active = activeModule === id;
                 return (
                   <button
-                    key={item.id}
+                    key={id}
                     type="button"
-                    onClick={() => navigateTo(item.id)}
-                    className={`w-full relative flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-xs transition-all ${
-                      active ? 'font-semibold' : 'font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                    onClick={() => navigateTo(id)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`w-full relative flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-all ${
+                      active ? 'font-bold' : 'font-medium hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                     }`}
                     style={{
                       backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
@@ -294,14 +275,11 @@ const AppShell: React.FC = () => {
                     }}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon3D kind={item.id} size={20} />
-                      <span className="truncate">{navLabel(item.id)}</span>
+                      <Icon3D kind={id} size={20} />
+                      <span className="truncate">{navLabel(id)}</span>
                     </span>
-                    {item.id === 'notifications' && unreadCount > 0 && (
-                      <span
-                        className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white font-mono-tabular"
-                        style={{ backgroundColor: 'var(--accent-primary)' }}
-                      >
+                    {id === 'notifications' && unreadCount > 0 && (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white font-mono-tabular" style={{ backgroundColor: 'var(--accent-primary)' }}>
                         {unreadCount}
                       </span>
                     )}
@@ -339,28 +317,42 @@ const AppShell: React.FC = () => {
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar (3-zone glass header) */}
         <header className="modern-header sticky top-0 z-30 h-15 border-b glass-bar px-4 sm:px-6 flex items-center justify-between gap-3">
-          {/* Zone 1: Menu toggle (mobile) & Current Module Title */}
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileDrawerOpen(true)}
-              aria-label={t.nav.moreModules}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl surface-alt transition-transform active:scale-95"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <img
-              src={emblemImg}
-              alt={t.appName}
-              className="lg:hidden w-8 h-8 rounded-lg object-cover border shrink-0"
-              style={{ borderColor: 'var(--border-subtle)' }}
-            />
-            <span className="hidden sm:inline-flex">
+          {/* Zone 1: Back button (where am I / how to return) & title */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            {backTarget ? (
+              <button
+                type="button"
+                onClick={() => navigateTo(backTarget)}
+                aria-label={`${t.common.back}: ${TAB_LABELS[backTarget][settings.language]}`}
+                className="inline-flex items-center gap-1 h-11 ps-2 pe-3 rounded-xl surface-alt transition-transform active:scale-95 shrink-0"
+                style={{ color: 'var(--accent-primary)' }}
+              >
+                {isRTL ? <ArrowRight className="w-5 h-5" /> : <ArrowLeft className="w-5 h-5" />}
+                <span className="text-xs font-bold">{TAB_LABELS[backTarget][settings.language]}</span>
+              </button>
+            ) : (
+              <img
+                src={emblemImg}
+                alt={t.appName}
+                className="w-9 h-9 rounded-lg object-cover border shrink-0"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              />
+            )}
+            <span className="hidden sm:inline-flex shrink-0">
               <Icon3D kind={activeModule} size={24} />
             </span>
-            <h1 className="text-sm sm:text-base font-bold truncate tracking-tight">
-              {navLabel(activeModule)}
-            </h1>
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-base font-bold truncate tracking-tight leading-tight">
+                {activeModule === 'dashboard' ? t.appName : navLabel(activeModule)}
+              </h1>
+              <div className="text-[11px] truncate leading-tight" style={{ color: 'var(--text-muted)' }}>
+                {activeModule === 'dashboard'
+                  ? t.appSubtitle
+                  : activeCategory
+                    ? activeCategory.label[settings.language]
+                    : TAB_LABELS[activeModule]?.[settings.language] || t.nav.moreModules}
+              </div>
+            </div>
           </div>
 
           {/* Zone 2: Desktop Quick Shortcuts (Clean Single-Line Navigation) */}
@@ -463,135 +455,42 @@ const AppShell: React.FC = () => {
         </main>
       </div>
 
-      {/* Mobile Bottom Tab Bar (Compact Frosted Dock) */}
+      {/* Mobile Bottom Tab Bar: five clear tabs, always visible */}
       <nav
         aria-label={t.nav.moreModules}
-        className="floating-dock lg:hidden fixed bottom-3 inset-x-3 z-30 h-[4.4rem] glass-bar grid grid-cols-4"
+        className="floating-dock lg:hidden fixed bottom-3 inset-x-3 z-30 h-[4.6rem] glass-bar grid grid-cols-5"
       >
-        {(['dashboard', 'quran', 'prayer'] as ModuleId[]).map((tabId) => {
-          const active = activeModule === tabId;
+        {TAB_MODULES.map((tabId) => {
+          const active =
+            tabId === 'more'
+              ? activeModule === 'more' || !TAB_MODULES.includes(activeModule)
+              : activeModule === tabId;
           return (
             <button
               key={tabId}
               type="button"
               onClick={() => navigateTo(tabId)}
-              className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium min-h-[44px] transition-colors ${active ? 'dock-active' : ''}`}
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] min-h-[52px] transition-colors ${active ? 'dock-active' : ''}`}
               style={{
                 color: active ? 'var(--accent-primary)' : 'var(--text-secondary)',
-                fontWeight: active ? 700 : 500,
+                fontWeight: active ? 800 : 500,
               }}
             >
               {active && (
-                <span
-                  className="absolute bottom-1 w-5 h-1 rounded-full"
-                  style={{ backgroundColor: 'var(--accent-primary)' }}
-                />
+                <span className="absolute bottom-1 w-5 h-1 rounded-full" style={{ backgroundColor: 'var(--accent-primary)' }} />
               )}
-              <Icon3D kind={tabId} size={22} />
-              <span className="truncate max-w-[74px]">{navLabel(tabId)}</span>
+              <Icon3D kind={tabId} size={23} />
+              <span className="truncate max-w-[64px]">{TAB_LABELS[tabId][settings.language]}</span>
+              {tabId === 'more' && unreadCount > 0 && (
+                <span className="absolute top-1.5 end-3 w-4 h-4 rounded-full text-[10px] font-bold text-white flex items-center justify-center font-mono-tabular" style={{ backgroundColor: 'var(--accent-primary)' }}>
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
             </button>
           );
         })}
-
-        <button
-          type="button"
-          onClick={() => setMobileDrawerOpen(true)}
-          className="relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium min-h-[44px]"
-          style={{
-            color: mobileDrawerOpen ? 'var(--accent-primary)' : 'var(--text-secondary)',
-          }}
-        >
-          <Icon3D kind="moreModules" size={22} />
-          <span className="truncate max-w-[74px]">{t.nav.moreModules}</span>
-        </button>
       </nav>
-
-      {/* Mobile All-Modules Drawer */}
-      <AnimatePresence>
-        {mobileDrawerOpen && (
-          <div className="lg:hidden fixed inset-0 z-50 flex">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className="fixed inset-0 bg-black/55 backdrop-blur-xs"
-              onClick={() => setMobileDrawerOpen(false)}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98, y: 12 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-sm h-full overflow-y-auto p-5 space-y-5 shadow-2xl glass-bar border-e"
-            >
-              <div className="flex items-center justify-between pb-3.5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                <div className="flex items-center gap-3">
-                  <img
-                    src={emblemImg}
-                    alt={t.appName}
-                    className="w-10 h-10 rounded-xl object-cover border"
-                    style={{ borderColor: 'var(--border-subtle)' }}
-                  />
-                  <div>
-                    <div className="font-bold text-sm font-arabic">{t.appName}</div>
-                    <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                      {displayUserName}
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setMobileDrawerOpen(false)}
-                  aria-label={t.common.close}
-                  className="w-11 h-11 rounded-xl surface-alt flex items-center justify-center"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Mobile Language Quick Picker */}
-              <div className="grid grid-cols-4 gap-1.5">
-                {LANGUAGE_CODES.map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => updateSettings({ language: code })}
-                    className={`min-h-[44px] py-2 rounded-xl text-xs font-semibold truncate px-1 transition-all ${
-                      settings.language === code ? 'btn-primary' : 'surface-alt'
-                    }`}
-                  >
-                    {t.languageNames[code]}
-                  </button>
-                ))}
-              </div>
-
-              {/* All 23 Modules Grid with 3D Icons */}
-              <div className="grid grid-cols-2 gap-2.5 pb-6">
-                {NAV_ITEMS.map((item) => {
-                  const active = activeModule === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => navigateTo(item.id)}
-                      className="flex items-center gap-2.5 p-3 rounded-2xl border text-xs font-medium text-start min-h-[48px] transition-all active:scale-95 surface-alt"
-                      style={{
-                        backgroundColor: active ? 'var(--accent-soft)' : undefined,
-                        borderColor: active ? 'var(--accent-primary)' : undefined,
-                        color: active ? 'var(--accent-primary)' : 'var(--text-primary)',
-                      }}
-                    >
-                      <Icon3D kind={item.id} size={22} />
-                      <span className="truncate">{navLabel(item.id)}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
 
       {/* Floating In-App Notification Toast */}
       <AnimatePresence>

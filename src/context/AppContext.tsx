@@ -145,6 +145,9 @@ const VALID_MODULES: ReadonlySet<string> = new Set<ModuleId>([
   'notifications',
   'settings',
   'about',
+  'asma',
+  'guide',
+  'more',
   'admin',
 ]);
 

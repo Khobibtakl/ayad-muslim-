@@ -27,6 +27,7 @@ import {
   getNextIslamicOccasion,
 } from '../utils/islamicCalc';
 import { Icon3D } from './Icons3D';
+import { DIRECTORY_STRINGS, ModuleDirectory } from './ModuleDirectory';
 
 interface RadialRingProps {
   pct: number;
@@ -278,17 +279,9 @@ export const DashboardView: React.FC = () => {
 
   const duaOfDay = adhkarList.find((d) => d.category === 'quranic_duas') || adhkarList[0];
 
-  const quickModules: ModuleId[] = [
-    'quran',
-    'hadith',
-    'adhkar',
-    'tasbeeh',
-    'qibla',
-    'mosques',
-    'asma',
-    'guide',
-    'assistant',
-  ];
+  // Six large, obvious shortcuts to the most-used sections. Every other
+  // section is in the categorized directory below — nothing is removed.
+  const quickModules: ModuleId[] = ['quran', 'prayer', 'adhkar', 'qibla', 'tasbeeh', 'asma'];
 
   const metricCards = [
     {
@@ -522,6 +515,36 @@ export const DashboardView: React.FC = () => {
         </div>
       </section>
 
+      {/* 3. Quick Access Bento Tiles with Sculpted 3D Icons */}
+      <section className="space-y-3">
+        <h3 className="text-base font-bold tracking-tight">{t.dashboard.quickAccess}</h3>
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          {quickModules.map((modId) => (
+            <button
+              key={modId}
+              type="button"
+              onClick={() => setActiveModule(modId)}
+              className="interactive-tile rounded-3xl p-4 flex flex-col items-center justify-center gap-2.5 text-center min-h-[112px]"
+            >
+              <Icon3D kind={modId} size={46} />
+              <span className="text-[13px] font-bold line-clamp-2 leading-snug">{t.nav[modId]}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Every section, grouped in clear categories */}
+      <section className="space-y-3 max-w-3xl mx-auto w-full">
+        <h3 className="text-base font-bold tracking-tight px-1">{DIRECTORY_STRINGS[lang].allSections}</h3>
+        <ModuleDirectory
+          showSearch={false}
+          onNavigate={(mod) => {
+            setActiveModule(mod);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      </section>
+
       {/* 2. Daily Progress Metrics with SVG Radial Rings */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {metricCards.map((m) => (
@@ -550,24 +573,6 @@ export const DashboardView: React.FC = () => {
             </div>
           </button>
         ))}
-      </section>
-
-      {/* 3. Quick Access Bento Tiles with Sculpted 3D Icons */}
-      <section className="space-y-3">
-        <h3 className="text-base font-bold tracking-tight">{t.dashboard.quickAccess}</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-3">
-          {quickModules.map((modId) => (
-            <button
-              key={modId}
-              type="button"
-              onClick={() => setActiveModule(modId)}
-              className="interactive-tile rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-center min-h-[92px]"
-            >
-              <Icon3D kind={modId} size={38} />
-              <span className="text-xs font-semibold line-clamp-1">{t.nav[modId]}</span>
-            </button>
-          ))}
-        </div>
       </section>
 
       {/* 4. Editorial Daily Cards (Ayah, Hadith, Dua, Book) */}

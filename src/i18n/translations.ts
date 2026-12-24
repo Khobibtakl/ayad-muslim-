@@ -50,6 +50,7 @@ export interface TranslationStrings {
     about: string;
     asma: string;
     guide: string;
+    more: string;
     admin: string;
     moreModules: string;
   };
@@ -499,6 +500,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {
       about: 'د جوړوونکي په اړه',
       asma: 'د الله ۹۹ نومونه',
       guide: 'اسلامي لارښود',
+      more: 'نور',
       admin: 'اداره او بیاکتنه',
       moreModules: 'نورې برخې',
     },
@@ -1102,6 +1104,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {
       about: 'عن المطوّر',
       asma: 'أسماء الله الحسنى',
       guide: 'الدليل الإسلامي',
+      more: 'المزيد',
       admin: 'الإدارة والمراجعة',
       moreModules: 'كافة الأقسام',
     },
@@ -1705,6 +1708,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {
       about: 'درباره سازنده',
       asma: '۹۹ نام خداوند',
       guide: 'راهنمای اسلامی',
+      more: 'بیشتر',
       admin: 'مدیریت محتوا',
       moreModules: 'سایر بخش‌ها',
     },
@@ -2308,6 +2312,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {
       about: 'About Developer',
       asma: '99 Names of Allah',
       guide: 'Islamic Guide',
+      more: 'More',
       admin: 'Content Review',
       moreModules: 'All Modules',
     },

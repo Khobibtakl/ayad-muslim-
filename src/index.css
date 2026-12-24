@@ -484,3 +484,38 @@ button:not(:disabled) { cursor: pointer; }
 @media (max-width: 1023px) {
   main { padding-bottom: 7.5rem !important; }
 }
+
+/* --- Clear arrangement: categorized directory (More tab + Home) --- */
+.directory-search {
+  display: flex; align-items: center; gap: 0.65rem;
+  border-radius: 1.25rem; padding: 0.9rem 1.1rem; min-height: 56px;
+}
+.directory-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.directory-category-title {
+  font-size: 1.05rem; font-weight: 800; color: var(--accent-primary);
+  display: flex; align-items: center; gap: 0.55rem;
+}
+.directory-category-title::before {
+  content: ""; width: 0.55rem; height: 0.55rem; transform: rotate(45deg);
+  border-radius: 2px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-primary));
+}
+.directory-row {
+  display: flex; align-items: center; gap: 0.9rem; width: 100%;
+  padding: 0.85rem 1rem; min-height: 72px; text-align: start;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.directory-row:hover { background-color: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+.directory-row:active { transform: scale(0.99); }
+.directory-row-icon {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 52px; height: 52px; border-radius: 16px;
+  background: linear-gradient(150deg, var(--accent-soft), color-mix(in srgb, var(--accent-gold) 16%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .directory-row, .floating-dock button, .interactive-tile { transition: none; }
+}

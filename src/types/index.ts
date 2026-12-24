@@ -54,6 +54,7 @@ export type ModuleId =
   | 'about'
   | 'asma'
   | 'guide'
+  | 'more'
   | 'admin';
 
 export interface LocalizedText {
