@@ -13,14 +13,33 @@ let loading: Promise<BundledAyah[][] | null> | null = null;
 async function loadBundled(): Promise<BundledAyah[][] | null> {
   if (cache) return cache;
   if (!loading) {
-    loading = fetch('quran-full.json')
-      .then(async (res) => {
-        if (!res.ok) return null;
-        const data = (await res.json()) as { surahs: BundledAyah[][] };
-        cache = data.surahs;
+    loading = (async () => {
+      try {
+        const res = await fetch('quran-full.json');
+        if (res.ok) {
+          const data = (await res.json()) as { surahs: BundledAyah[][] };
+          cache = data.surahs;
+          return cache;
+        }
+      } catch {
+        // fall through to the split parts below
+      }
+      try {
+        // The same bundled Quran, split into parts (used when the single
+        // quran-full.json file is not present, e.g. in the GitHub repo).
+        const parts = await Promise.all(
+          [1, 2, 3, 4].map(async (i) => {
+            const res = await fetch(`quran-part${i}.json`);
+            if (!res.ok) throw new Error(`quran-part${i}`);
+            return ((await res.json()) as { surahs: BundledAyah[][] }).surahs;
+          }),
+        );
+        cache = parts.flat();
         return cache;
-      })
-      .catch(() => null);
+      } catch {
+        return null;
+      }
+    })();
   }
   return loading;
 }
